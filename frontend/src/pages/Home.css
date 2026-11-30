@@ -1,0 +1,480 @@
+* {
+    box-sizing: border-box;
+}
+
+.home-page {
+    width: 100%;
+    background: #ffffff;
+    color: #111111;
+}
+
+/* ===== HERO ===== */
+.brand-hero {
+    width: 100%;
+    min-height: 720px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 55px 5% 65px;
+    background: linear-gradient(180deg, #f2f2f2 0%, #fbfbfb 60%, #ffffff 100%);
+    overflow: hidden;
+}
+
+.hero-logo-wrapper {
+    width: 78px;
+    margin-bottom: 14px;
+}
+
+.hero-logo {
+    width: 100%;
+    display: block;
+}
+
+.brand-name {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 58px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    text-align: center;
+}
+
+.brand-tagline {
+    margin: 20px 0 10px;
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #555555;
+    text-align: center;
+}
+
+.tagline-divider {
+    width: 60px;
+    height: 2px;
+    background: #111111;
+    margin-bottom: 10px;
+}
+
+/* ===== FEATURED SHIRTS ===== */
+.featured-shirts {
+    width: 100%;
+    max-width: 1150px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    margin-bottom: 30px;
+    pointer-events: none;
+}
+
+.featured-shirt {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.5s ease;
+}
+
+.featured-shirt img {
+    width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 30px 20px rgba(0, 0, 0, 0.2));
+}
+
+.shirt-left {
+    width: 280px;
+    transform: rotate(-8deg) translateY(10px);
+    margin-left: -10px;
+}
+
+.shirt-right {
+    width: 280px;
+    transform: rotate(8deg) translateY(10px);
+    margin-right: -10px;
+}
+
+.shirt-center {
+    width: 270px;
+    z-index: 2;
+    transform: translateY(10px);
+}
+
+/* ===== HERO BUTTONS ===== */
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 5px;
+}
+
+.hero-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 170px;
+    height: 50px;
+    padding: 0 24px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.hero-button-black {
+    background: #111111;
+    color: #ffffff;
+    border: 1px solid #111111;
+}
+
+.hero-button-black:hover {
+    background: #333333;
+}
+
+.hero-button-outline {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #111111;
+}
+
+.hero-button-outline:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+/* ===== SHOP SECTION ===== */
+.shop-section {
+    width: 100%;
+    padding: 70px 6% 100px;
+}
+
+.shop-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.shop-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.shop-heading-line {
+    height: 1px;
+    width: 140px;
+    background: #ccc;
+}
+
+.shop-heading h2 {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.shop-description {
+    margin: 14px 0 0;
+    font-size: 15px;
+    color: #666666;
+}
+
+/* ===== CART MESSAGE ===== */
+.cart-message {
+    width: fit-content;
+    margin: 0 auto 30px;
+    padding: 12px 20px;
+    background: #111111;
+    color: #ffffff;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    border-radius: 4px;
+}
+
+/* ===== PRODUCT GRID ===== */
+.product-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.product-card {
+    width: 100%;
+    text-align: left;
+}
+
+.product-image-link {
+    display: block;
+    text-decoration: none;
+    position: relative;
+}
+
+/* ===== PRODUCT IMAGE (crop fix + scroll carousel) ===== */
+.product-card-image {
+    width: 100%;
+    aspect-ratio: 1 / 1.1;
+    background: #f5f5f5;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+}
+
+.product-image-scroll {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.product-image-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.product-image-scroll img {
+    width: 100%;
+    height: 100%;
+    flex: 0 0 100%;
+    object-fit: contain;
+    display: block;
+    scroll-snap-align: start;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image-scroll img {
+    transform: scale(1.02);
+}
+
+.no-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888888;
+    font-size: 13px;
+}
+
+.product-name {
+    display: block;
+    margin-top: 14px;
+    color: #111111;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.product-name:hover {
+    text-decoration: underline;
+}
+
+.product-description {
+    margin: 6px 0;
+    color: #777777;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.product-price {
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.add-cart-button {
+    border: none;
+    background: #111111;
+    color: #ffffff;
+    padding: 10px 14px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: background 0.25s ease;
+}
+
+.add-cart-button:hover {
+    background: #333333;
+}
+
+/* ===== TABLET ===== */
+@media (max-width: 1100px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .brand-name {
+        font-size: 46px;
+        letter-spacing: 6px;
+    }
+    .shirt-left, .shirt-right {
+        width: 220px;
+    }
+    .shirt-center {
+        width: 210px;
+    }
+    .shop-heading-line {
+        width: 70px;
+    }
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 700px) {
+    .brand-hero {
+        min-height: auto;
+        padding: 40px 5% 50px;
+    }
+    .brand-name {
+        font-size: 30px;
+        letter-spacing: 3px;
+    }
+    .brand-tagline {
+        font-size: 13px;
+    }
+    .featured-shirts {
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+    .shirt-left, .shirt-right, .shirt-center {
+        width: 200px;
+        margin: 0;
+        transform: none;
+    }
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+    .hero-button {
+        width: 100%;
+        max-width: 260px;
+    }
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+    .shop-heading-line {
+        width: 30px;
+    }
+}
+/* =====================================================
+   VISITOR LEAD / GET A CALL SECTION
+   ===================================================== */
+
+.visitor-lead-section {
+    width: 100%;
+    padding: 70px 20px;
+    background: #f5f5f5;
+    box-sizing: border-box;
+}
+
+.visitor-lead-content {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.visitor-lead-content h2 {
+    margin: 0 0 15px;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.visitor-lead-content > p {
+    margin: 0 auto 30px;
+    max-width: 520px;
+    color: #555;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.visitor-lead-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.visitor-lead-form input {
+    width: 100%;
+    height: 52px;
+    padding: 0 16px;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    background: #fff;
+    color: #111;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.visitor-lead-form input:focus {
+    border-color: #111;
+}
+
+.visitor-lead-form button {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.visitor-lead-form button:hover {
+    background: #333;
+}
+
+.visitor-lead-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.visitor-lead-message {
+    margin-top: 20px !important;
+    font-size: 14px !important;
+    color: #111 !important;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+    .visitor-lead-section {
+        padding: 50px 18px;
+    }
+
+    .visitor-lead-content h2 {
+        font-size: 26px;
+    }
+
+    .visitor-lead-content > p {
+        font-size: 14px;
+    }
+
+    .visitor-lead-form input,
+    .visitor-lead-form button {
+        height: 50px;
+    }
+}

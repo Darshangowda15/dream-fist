@@ -1,0 +1,364 @@
+/* =========================================
+   ADMIN VISITOR LEADS PAGE
+========================================= */
+
+.admin-visitor-leads {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 50px 40px 100px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.admin-page-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.admin-page-header h1 {
+    margin: 0;
+    font-size: 52px;
+    line-height: 1.1;
+    font-weight: 800;
+    color: #111;
+}
+
+.admin-page-header p {
+    margin: 16px 0 0;
+    font-size: 19px;
+    color: #555;
+}
+
+/* =========================================
+   MESSAGE
+========================================= */
+
+.admin-lead-message {
+    width: fit-content;
+    max-width: 90%;
+    margin: 0 auto 25px;
+    padding: 11px 18px;
+    border-radius: 6px;
+    background: #f1f1f1;
+    color: #222;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* =========================================
+   TABLE OUTER BOX
+========================================= */
+
+.admin-leads-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   TABLE
+========================================= */
+
+.admin-leads-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+/* =========================================
+   COLUMN WIDTHS
+========================================= */
+
+.admin-leads-table th:nth-child(1),
+.admin-leads-table td:nth-child(1) {
+    width: 13%;
+}
+
+.admin-leads-table th:nth-child(2),
+.admin-leads-table td:nth-child(2) {
+    width: 15%;
+}
+
+.admin-leads-table th:nth-child(3),
+.admin-leads-table td:nth-child(3) {
+    width: 18%;
+}
+
+.admin-leads-table th:nth-child(4),
+.admin-leads-table td:nth-child(4) {
+    width: 8%;
+}
+
+.admin-leads-table th:nth-child(5),
+.admin-leads-table td:nth-child(5) {
+    width: 22%;
+}
+
+.admin-leads-table th:nth-child(6),
+.admin-leads-table td:nth-child(6) {
+    width: 12%;
+}
+
+.admin-leads-table th:nth-child(7),
+.admin-leads-table td:nth-child(7) {
+    width: 12%;
+}
+
+/* =========================================
+   TABLE HEADER
+========================================= */
+
+.admin-leads-table thead {
+    background: #111;
+}
+
+.admin-leads-table th {
+    padding: 17px 16px;
+    color: #fff;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TABLE BODY
+========================================= */
+
+.admin-leads-table td {
+    padding: 18px 16px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #222;
+    font-size: 15px;
+    vertical-align: middle;
+    box-sizing: border-box;
+}
+
+.admin-leads-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.admin-leads-table tbody tr:hover {
+    background: #fafafa;
+}
+
+/* =========================================
+   CUSTOMER
+========================================= */
+
+.admin-leads-table td:nth-child(1) {
+    font-weight: 600;
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+.admin-leads-table td:nth-child(2) strong {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   INTEREST
+========================================= */
+
+.admin-leads-table td:nth-child(3) {
+    color: #444;
+}
+
+/* =========================================
+   PAGE
+========================================= */
+
+.admin-leads-table td:nth-child(4) {
+    color: #666;
+}
+
+/* =========================================
+   DATE
+========================================= */
+
+.admin-leads-table td:nth-child(5) {
+    color: #555;
+    white-space: nowrap;
+    font-size: 14px;
+}
+
+/* =========================================
+   STATUS SELECT
+========================================= */
+
+.admin-leads-table select {
+    width: 115px;
+    height: 38px;
+    padding: 0 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    color: #111;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+}
+
+.admin-leads-table select:focus {
+    border-color: #111;
+}
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.delete-lead-button {
+    height: 38px;
+    padding: 0 18px;
+    border: none;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.delete-lead-button:hover {
+    background: #333;
+}
+
+.delete-lead-button:active {
+    transform: scale(0.98);
+}
+
+/* =========================================
+   LOADING
+========================================= */
+
+.admin-lead-loading {
+    padding: 60px 20px;
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.admin-lead-empty {
+    padding: 60px 20px;
+    text-align: center;
+    background: #fafafa;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+}
+
+.admin-lead-empty h2 {
+    margin: 0 0 10px;
+    font-size: 25px;
+    color: #111;
+}
+
+.admin-lead-empty p {
+    margin: 0;
+    color: #666;
+    font-size: 15px;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.admin-leads-table-wrapper::-webkit-scrollbar {
+    height: 8px;
+}
+
+.admin-leads-table-wrapper::-webkit-scrollbar-track {
+    background: #eee;
+}
+
+.admin-leads-table-wrapper::-webkit-scrollbar-thumb {
+    background: #999;
+    border-radius: 10px;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+
+    .admin-visitor-leads {
+        padding: 40px 20px 80px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 42px;
+    }
+
+    .admin-page-header p {
+        font-size: 17px;
+    }
+
+    .admin-leads-table {
+        min-width: 1050px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .admin-visitor-leads {
+        padding: 35px 12px 60px;
+    }
+
+    .admin-page-header {
+        margin-bottom: 25px;
+    }
+
+    .admin-page-header h1 {
+        font-size: 32px;
+    }
+
+    .admin-page-header p {
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .admin-leads-table-wrapper {
+        border-radius: 8px;
+    }
+
+    .admin-leads-table {
+        min-width: 1050px;
+    }
+
+    .admin-leads-table th {
+        padding: 14px 12px;
+        font-size: 11px;
+    }
+
+    .admin-leads-table td {
+        padding: 15px 12px;
+        font-size: 13px;
+    }
+}

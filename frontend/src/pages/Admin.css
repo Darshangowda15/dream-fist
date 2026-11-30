@@ -1,0 +1,325 @@
+.admin-page {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 6% 80px;
+}
+
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.admin-title {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+.admin-add-btn {
+    padding: 12px 22px;
+    background-color: #111111;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    transition: background 0.2s ease;
+}
+
+.admin-add-btn:hover {
+    background-color: #333333;
+}
+
+.admin-message {
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.admin-list {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.admin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    border-bottom: 1px solid #f0f0f0;
+    background: #ffffff;
+    transition: background 0.15s ease;
+}
+
+.admin-row:last-child {
+    border-bottom: none;
+}
+
+.admin-row:hover {
+    background: #fafafa;
+}
+
+.admin-row-title {
+    margin: 0 0 4px;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.admin-row-sub {
+    margin: 0;
+    font-size: 13px;
+    color: #777;
+}
+
+.admin-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.admin-edit-link {
+    color: #111111;
+    font-weight: 600;
+    font-size: 13px;
+    text-decoration: none;
+    border-bottom: 1px solid #111111;
+}
+
+.admin-edit-link:hover {
+    opacity: 0.7;
+}
+
+.admin-delete-btn {
+    padding: 8px 16px;
+    background-color: #ffffff;
+    color: #d32f2f;
+    border: 1px solid #d32f2f;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.admin-delete-btn:hover {
+    background-color: #d32f2f;
+    color: #ffffff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+    .admin-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+    .admin-row-actions {
+        align-self: flex-end;
+    }
+}
+/* ===== MANAGE ORDERS (ADMIN) ===== */
+.admin-page-wide {
+    max-width: 1100px;
+}
+
+.order-admin-card {
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 20px;
+    background: #ffffff;
+}
+
+.order-admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.order-admin-id {
+    margin: 0 0 8px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.order-admin-line {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #444;
+}
+
+.order-admin-status {
+    text-align: right;
+}
+
+.order-admin-status-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #777;
+    margin-bottom: 6px;
+}
+
+.status-select {
+    padding: 9px 14px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    background: #ffffff;
+}
+
+.status-select-pending { color: #e65100; border-color: #ffcc80; }
+.status-select-processing { color: #1565c0; border-color: #90caf9; }
+.status-select-shipped { color: #5e35b1; border-color: #b39ddb; }
+.status-select-delivered { color: #2e7d32; border-color: #a5d6a7; }
+.status-select-cancelled { color: #d32f2f; border-color: #ef9a9a; }
+
+.order-admin-section {
+    border-top: 1px solid #f0f0f0;
+    padding-top: 14px;
+    margin-top: 14px;
+}
+
+.order-admin-subheading {
+    margin: 0 0 10px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.order-admin-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+    font-size: 13px;
+}
+
+.order-admin-item-row:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 600px) {
+    .order-admin-header {
+        flex-direction: column;
+    }
+    .order-admin-status {
+        text-align: left;
+        width: 100%;
+    }
+}
+/* ===== MANAGE COUPONS (ADMIN) ===== */
+.coupon-form {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+    max-width: 600px;
+}
+
+.coupon-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px 14px;
+    font-size: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.coupon-input:focus {
+    outline: none;
+    border-color: #111111;
+}
+
+.coupon-create-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.coupon-active {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+.coupon-inactive {
+    color: #999;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .coupon-form {
+        flex-direction: column;
+    }
+}
+/* ===== PRODUCT FORM (ADD/EDIT) ===== */
+.product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 500px;
+}
+
+.image-urls-section {
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    padding: 16px;
+}
+
+.image-urls-label {
+    display: block;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.image-url-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+
+.image-url-row .coupon-input {
+    flex: 1;
+}
+
+.add-image-btn {
+    background: none;
+    border: 1px solid #111111;
+    color: #111111;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-image-btn:hover {
+    background: #111111;
+    color: #ffffff;
+}
+
+.product-submit-btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    margin-top: 8px;
+    align-self: flex-start;
+}
