@@ -1,8 +1,27 @@
-
 const Review = require("../models/review");
 const Order = require("../models/order");
-const fs = require("fs");
-const path = require("path");
+const cloudinary = require("../config/cloudinary");
+
+// Upload an image buffer (from Multer memory storage) to Cloudinary
+const uploadToCloudinary = (buffer) =>
+    new Promise((resolve, reject) => {
+        const stream = cloudinary.uploader.upload_stream(
+            { folder: "dreamfist/reviews", resource_type: "image" },
+            (error, result) => (error ? reject(error) : resolve(result))
+        );
+        stream.end(buffer);
+    });
+
+// Get the Cloudinary public_id from a saved image URL
+const getPublicId = (url) => {
+    const afterUpload = url.split("/upload/")[1];
+
+    if (!afterUpload) return null;
+
+    return afterUpload
+        .replace(/^v\d+\//, "")
+        .replace(/\.[^/.]+$/, "");
+};
 
 // CREATE PRODUCT REVIEW
 const createReview = async (req, res) => {
@@ -66,9 +85,13 @@ const createReview = async (req, res) => {
             });
         }
 
-        const image = req.file
-            ? `/uploads/reviews/${req.file.filename}`
-            : "";
+        // Upload the optional review image to Cloudinary
+        let image = "";
+
+        if (req.file) {
+            const uploaded = await uploadToCloudinary(req.file.buffer);
+            image = uploaded.secure_url;
+        }
 
         const review = await Review.create({
             product: productId,
@@ -143,16 +166,16 @@ const deleteReview = async (req, res) => {
             });
         }
 
-        // Remove the uploaded review image when stored locally.
-        if (review.image) {
-            const imagePath = path.join(
-                __dirname,
-                "..",
-                review.image.replace(/^\/+/, "")
-            );
+        // Remove the image from Cloudinary (old local images are skipped)
+        if (review.image && review.image.startsWith("http")) {
+            const publicId = getPublicId(review.image);
 
-            if (fs.existsSync(imagePath)) {
-                fs.unlinkSync(imagePath);
+            if (publicId) {
+                try {
+                    await cloudinary.uploader.destroy(publicId);
+                } catch (imageError) {
+                    console.error("Cloudinary delete error:", imageError.message);
+                }
             }
         }
 

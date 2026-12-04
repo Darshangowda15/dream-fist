@@ -1,31 +1,15 @@
 const multer = require("multer");
 const path = require("path");
 
-// Where review images will be stored (absolute path, always correct)
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, path.join(__dirname, "..", "uploads", "reviews"));
-    },
+// Keep the image in memory; the controller sends it to Cloudinary
+const storage = multer.memoryStorage();
 
-    filename: function (req, file, cb) {
-        const uniqueName =
-            Date.now() +
-            "-" +
-            Math.round(Math.random() * 1E9) +
-            path.extname(file.originalname);
-
-        cb(null, uniqueName);
-    }
-});
-
-// Only allow image files
 const fileFilter = (req, file, cb) => {
     const allowedTypes = /jpeg|jpg|png|webp/;
 
     const extname = allowedTypes.test(
         path.extname(file.originalname).toLowerCase()
     );
-
     const mimetype = allowedTypes.test(file.mimetype);
 
     if (extname && mimetype) {
@@ -36,11 +20,11 @@ const fileFilter = (req, file, cb) => {
 };
 
 const reviewUpload = multer({
-    storage: storage,
+    storage,
     limits: {
-        fileSize: 5 * 1024 * 1024
+        fileSize: 4 * 1024 * 1024 // 4MB, Vercel limits requests to about 4.5MB
     },
-    fileFilter: fileFilter
+    fileFilter
 });
 
 module.exports = reviewUpload;

@@ -778,7 +778,11 @@ function ProductDetail() {
                                 {review.image && (
 
                                     <img
-                                        src={`${import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "")}${review.image}`}
+                                        src={
+    review.image.startsWith("http")
+        ? review.image
+        : `${import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "")}${review.image}`
+}
                                         alt="Customer review"
                                         className="review-image"
                                     />
