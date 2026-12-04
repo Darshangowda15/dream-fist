@@ -778,7 +778,7 @@ function ProductDetail() {
                                 {review.image && (
 
                                     <img
-                                        src={`http://localhost:5000${review.image}`}
+                                        src={`${import.meta.env.VITE_API_URL.replace(/\/api\/?$/, "")}${review.image}`}
                                         alt="Customer review"
                                         className="review-image"
                                     />
