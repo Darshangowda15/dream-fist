@@ -8,7 +8,7 @@ const Order = require("../models/order");
 const Cart = require("../models/cart");
 const Coupon = require("../models/coupon");
 const Product = require("../models/product");
-const User = require("../models/user");
+const User = require("../models/User");
 const FeeSettings = require("../models/feeSettings");
 
 const sendEmail = require("../utils/sendEmail");
